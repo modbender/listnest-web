@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ListNest - Open Shopping List</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #b6e384 0%, #7cb342 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        .icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e0e0e0;
+            border-top-color: #7cb342;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 24px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .button {
+            display: inline-block;
+            background: #7cb342;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+        .button:hover {
+            background: #689f38;
+        }
+        .fallback {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #999;
+        }
+        .fallback a {
+            color: #7cb342;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🛒</div>
+        <h1>Opening ListNest...</h1>
+        <div class="spinner"></div>
+        <p id="message">Redirecting to the app...</p>
+        
+        <div id="fallback" style="display: none;">
+            <a href="#" id="openApp" class="button">Open in ListNest</a>
+            <p class="fallback">
+                Don't have the app? 
+                <a href="https://play.google.com/store/apps/details?id=com.animecruizer.listnest" target="_blank">
+                    Install from Play Store
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const params = new URLSearchParams(window.location.search);
+            const data = params.get('data');
+            
+            if (!data) {
+                document.getElementById('message').textContent = 'No list data found.';
+                document.querySelector('.spinner').style.display = 'none';
+                return;
+            }
+
+            const deepLink = 'listnest://import?data=' + encodeURIComponent(data);
+            
+            // Try to open the app
+            window.location.href = deepLink;
+            
+            // Show fallback after a delay (app didn't open)
+            setTimeout(function() {
+                document.querySelector('.spinner').style.display = 'none';
+                document.getElementById('message').textContent = 'Tap the button below to open in ListNest';
+                document.getElementById('fallback').style.display = 'block';
+                document.getElementById('openApp').href = deepLink;
+            }, 2000);
+        })();
+    </script>
+</body>
+</html>
